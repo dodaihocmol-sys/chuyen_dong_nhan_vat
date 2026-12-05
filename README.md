@@ -1,8 +1,8 @@
 # Chuyển động nhân vật Hóa học
 
-[Mở bản 09](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/) · [Xem bản trước](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/truoc.html)
+[Mở bản 10](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/) · [Xem bản trước](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/ban09.html)
 
-Chọn nhân vật rồi chọn cảnh. Nút chuyển phiên bản giữ cảnh đang xem. Dùng phím mũi tên để xem từng hình. Chọn “Cả hình chuyển tiếp” để xem những thay đổi nhỏ giữa các mốc gốc.
+Bản thử 10 thêm lối diễn của 10 nhân vật ở 212 mã. San và 7 bản riêng giữ nguyên. Chọn nhân vật rồi chọn cảnh. Bấm **So với bản 09** để xem cùng một thời điểm. **Chép mốc góp ý** dừng hình và tạo liên kết tới đúng mốc. Nút chuyển phiên bản giữ cảnh đang xem. Dùng phím mũi tên để xem từng hình. Chọn “Cả hình chuyển tiếp” để xem những thay đổi nhỏ giữa các mốc gốc.
 
 Ba cảnh San được vẽ lại theo từng khung gồm [Mừng rỡ](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/#0-179), [Ngạc nhiên](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/#0-180) và [Đắn đo](https://dodaihocmol-sys.github.io/chuyen_dong_nhan_vat/#0-200). Chắp tay và Bật hình sao giữ bản trước. Ở Ngạc nhiên, mẫu gốc cắt mất giày nên dáng chân được suy theo Chắp tay.
 
