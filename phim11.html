@@ -1,0 +1,59 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mười phim ngắn · Bản thử 11</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f6ef;color:#163b37;font:16px/1.45 system-ui,sans-serif}main{max-width:1200px;margin:auto;padding:18px 24px 38px}header,nav,footer,.row,.bar,.label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header,.row,.label,footer{justify-content:space-between}a{color:#12675c;text-underline-offset:4px}header{font-size:14px}strong{letter-spacing:.12em;font-size:12px;color:#16786a}h1{font-size:clamp(22px,3vw,32px);margin:8px 0;letter-spacing:-.035em}button,select{font:inherit;font-weight:600;color:inherit;cursor:pointer;background:white;border:1px solid #bbcec5;border-radius:13px;padding:8px 15px}button:hover,select:hover{border-color:#137b6d}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e69732;outline-offset:2px}button[aria-pressed=true],#play{background:#086f61;color:white;border-color:#086f61}nav{margin:5px 0 13px;gap:7px}nav button{flex:1;padding:7px 10px;white-space:nowrap;font-size:15px}section{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{min-width:0;border:1px solid #d5e0d9;border-radius:23px;background:white;padding:15px 18px 7px}canvas{width:100%;height:clamp(285px,calc(100dvh - 347px),605px);display:block;object-fit:contain}.solo{grid-template-columns:1fr}.label{font-weight:720}.label small,small,output{font-weight:450;color:#4f6963;font-variant-numeric:tabular-nums}input{accent-color:#06796a}#seek{width:100%;margin:13px 0;cursor:pointer}#play{min-width:92px}#mark{width:min(100%,790px);font:inherit;padding:9px}p{margin:10px 0}details{margin:16px 0 28px;max-width:790px}summary{cursor:pointer;font-weight:650}footer{border-top:1px solid #d8dfd8;padding-top:12px;font-size:14px}#sources a{margin-right:18px}#error{color:#a03722} [hidden]{display:none!important}
+@media(max-width:720px){main{padding:13px 12px}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}nav button{padding:7px 1px;font-size:13px}section{gap:5px}article{padding:9px 5px 3px;border-radius:14px}.label{font-size:14px;gap:2px;align-content:start;min-height:43px}.label small{display:block;width:100%}canvas{height:46vw}.solo canvas{height:min(88vw,49vh)}.bar{gap:6px}button,select{padding:8px 10px;font-size:14px}.row{gap:4px;margin-bottom:10px}header,footer{font-size:13px}header strong{font-size:11px}}
+</style><main>
+<header><strong>10 PHIM NGẮN &nbsp; / &nbsp; BẢN THỬ 11</strong><div><a href="rap11.mp4">Xem liền 10 phim</a> &nbsp; <a id="all" href="index.html">Toàn bộ 230 cảnh</a></div></header>
+<div class="row"><h1 id="title">Mười cách ăn mừng</h1><select id="mode" aria-label="Chọn bản đối chiếu"><option value="ref">So với Duolingo</option><option value="old">So với bản 10</option><option value="solo">Chỉ xem phim mới</option></select></div>
+<nav id="roles" aria-label="Chọn nhân vật"></nav>
+<section id="stage"><article id="left"><div class="label"><span id="other">Duolingo</span><small id="timeA"></small></div><canvas id="a" width="800" height="800" aria-label="Phim đối chiếu"></canvas></article>
+<article><div class="label"><span id="new">Phim mới</span><small id="timeB"></small></div><canvas id="b" width="800" height="800" aria-label="Phim mới toàn thân"></canvas></article></section>
+<p id="error" role="alert"></p><input id="seek" type="range" min="0" value="0" aria-label="Chọn hình trong phim mới">
+<div class="row"><div class="bar"><button id="play">Phát</button><button id="start">Từ đầu</button><button id="back" aria-label="Hình trước">←</button><button id="next" aria-label="Hình sau">→</button><select id="speed" aria-label="Tốc độ"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option><option value=".125">⅛×</option></select><button id="skip">Phim sau ›</button></div><button id="copy">Chép mốc góp ý</button></div>
+<input id="mark" hidden readonly aria-label="Mốc góp ý"><p><small id="hint"></small></p>
+<details><summary>Ý tưởng và cảnh tham khảo</summary><p id="idea"></p><p id="desc"></p><div id="sources"></div></details>
+<footer><span>Phim thử chưa có âm thanh. Dùng ← → để soi từng hình.</span><a href="https://quancn12.github.io/duo_cuna/">Kho hình đối chiếu Duolingo</a></footer>
+</main><script src="mau11.js"></script><script src="phim11.js"></script>
+<script>
+const $=id=>document.getElementById(id),clips=new Map(),images=new Map(),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ix=0,f=0,ms=0,last=0,playing=!reduced,ready=false,version=0,refLoad,stamp=0;
+function receive(k,arr){clips.set(k,arr)}
+function refsReady(){return refLoad??=new Promise((ok,no)=>{let tag=document.createElement('script');tag.src='goc11.js';tag.onload=ok;tag.onerror=no;document.head.append(tag)})}
+function refImage(r,k){let n=r.frames[k][2],key=r.key+'/'+n;if(!images.has(key)){let im=new Image();im.src=clips.get(r.key)[n];images.set(key,im.decode().then(()=>im));if(images.size>45)images.delete(images.keys().next().value)}return images.get(key)}
+let count=()=>Math.round(films[ix][1]*.06),mode=()=>$('mode').value,fmt=v=>(v/1000).toFixed(3).replace('.',',')+' s',link=()=>films[ix][0]+'@'+f+'-'+mode();
+function controls(){$('play').textContent=playing?'Dừng':'Phát';$('copy').textContent='Chép mốc góp ý';$('mark').hidden=true}
+function error(e){playing=false;controls();$('error').textContent='Không mở được hình. Thầy có thể chọn “Chỉ xem phim mới” hoặc mở video ở trên.';console.error(e)}
+function draw(){
+ if(!ready)return;
+ let [id,d,name,title,note,src,r]=films[ix],t=Math.round(f*1000/60),q=t/d,token=++stamp;
+ $('seek').value=f;$('timeB').textContent=(f+1)+' / '+count()+' · '+fmt(t);
+ BubbleLab.draw($('b'),id,t,{story:d});
+ if(mode()==='old'){let t0=Math.round(q*BubbleLab.rows[id].ms);BubbleLab.draw($('a'),id,t0);$('timeA').textContent=fmt(t0)}
+ if(mode()==='ref'){
+  let j=Math.max(0,r.frames.findLastIndex(x=>x[0]<=q*r.ms));
+  refImage(r,j).then(im=>{if(stamp!==token)return;let g=$('a').getContext('2d'),[x,y,u,v]=r.box,w=u-x,h=v-y,s=680/Math.max(w,h);g.clearRect(0,0,800,800);g.imageSmoothingQuality='high';g.drawImage(im,x,y,w,h,(800-w*s)/2,(800-h*s)/2,w*s,h*s);$('timeA').textContent=(j+1)+' / '+r.frames.length+' · '+fmt(r.frames[j][0])}).catch(error);
+  for(let k=1;k<9;k++)refImage(r,(j+k)%r.frames.length).catch(()=>{})
+ }
+}
+async function select(i,frame=0,run=!reduced){
+ let ticket=++version;stamp++;ready=false;ix=i;f=Math.min(count()-1,Math.max(0,Math.floor(frame)||0));ms=f*1000/60;playing=run;last=0;controls();
+ let [id,d,name,title,note,src,r,links]=films[ix];$('error').textContent='';$('title').textContent=title;$('new').textContent=name+' · Bản 11';$('idea').textContent=note;
+ $('desc').textContent='Mẫu đặt cạnh phim là “'+r.title+'”. Em còn tham khảo các cảnh dưới đây trong kho gốc.';
+ $('sources').replaceChildren(...links.map(([n,url])=>{let a=document.createElement('a');a.href=new URL(url,'https://quancn12.github.io/duo_cuna/');a.textContent='Cảnh '+n;return a}));
+ $('left').hidden=mode()==='solo';$('stage').className=mode()==='solo'?'solo':'';$('other').textContent=mode()==='old'?'Bản 10':'Duolingo';
+ $('hint').textContent=mode()==='solo'?'Phim tự lặp khi xem hết.':'Hai bên chạy theo cùng tiến độ để so cách diễn. Phim mới có tình huống và nhịp riêng.';
+ $('all').href='index.html#v38-'+id;$('seek').max=count()-1;$('timeA').textContent='';$('timeB').textContent='Đang mở phim…';
+ for(let key of ['a','b'])$(key).getContext('2d').clearRect(0,0,800,800);
+ [...$('roles').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ history.replaceState(null,'','#'+(playing?id:link()));
+ try{await BubbleLab.ready;if(mode()==='ref')await refsReady();if(ticket!==version)return;ready=true;draw()}catch(e){if(ticket===version)error(e)}
+}
+function seek(j,run=false){f=Math.max(0,Math.min(count()-1,j));ms=f*1000/60;last=0;playing=run;controls();draw()}
+films.forEach((a,j)=>{let b=document.createElement('button');b.textContent=a[2];b.onclick=()=>select(j);$('roles').append(b)});
+$('mode').onchange=()=>select(ix,f,playing);$('play').onclick=()=>{playing=!playing;last=0;controls()};$('start').onclick=()=>seek(0,true);$('seek').oninput=e=>seek(+e.target.value);$('back').onclick=()=>seek(f-1);$('next').onclick=()=>seek(f+1);$('skip').onclick=()=>select((ix+1)%films.length);
+$('copy').onclick=async()=>{seek(f);let a=films[ix];history.replaceState(null,'','#'+link());let msg=a[2]+' · '+a[3]+' · bản 11 · hình '+(f+1)+' · '+Math.round(f*1000/60)+' ms'+(location.protocol==='https:'?' '+location.href:'');$('mark').value=msg;$('mark').hidden=false;try{await navigator.clipboard.writeText(msg);$('copy').textContent='Đã chép mốc'}catch(e){$('mark').select()}};
+document.onkeydown=e=>{if(e.target.matches('select,input')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();seek(f+(e.key==='ArrowLeft'?-1:1))}if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();$('play').click()}};
+function route(){let [n,j,m]=location.hash.slice(1).split(/[@-]/);if(['ref','old','solo'].includes(m))$('mode').value=m;select(Math.max(0,films.findIndex(x=>x[0]===+n)),+j||0,j==null&&!reduced)}
+function tick(now){requestAnimationFrame(tick);if(!ready||!playing||document.hidden){last=0;return}if(last)ms=(ms+Math.min(100,now-last)*Number($('speed').value))%films[ix][1];last=now;let j=Math.floor(ms*.06);if(j!==f){f=j;draw()}}
+window.addEventListener('hashchange',route);route();requestAnimationFrame(tick)
+</script></html>
